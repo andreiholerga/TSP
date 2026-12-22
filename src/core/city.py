@@ -8,6 +8,15 @@ class City:
     def __eq__(self, city:City):
         return self.__id == city.__id
 
+    def __lt__(self, city:City):
+        return self.__id<city.__id
+
+    def __gt__(self, city:City):
+        return self.__id>city.__id
+
+    def __str__(self):
+        return f"id: {self.__id} | X: {self.__x} | Y: {self.__y}"
+
     def get_id(self):
         return self.__id
 

@@ -39,3 +39,12 @@ class TestCitiesClass:
         cities.add_city(city)
         assert len(cities.get_cities()) == 1
         assert cities.get_cities()[0]==city
+
+    def test_get_distance(self):
+        cities = Cities()
+        city = City(1,0,0)
+        city2 = City(2,3,4)
+        cities.add_city(city)
+        cities.add_city(city2)
+        assert cities.get_distance(city,city2)==cities.get_distance(city2,city)
+        assert cities.get_distance(city,city2)==5

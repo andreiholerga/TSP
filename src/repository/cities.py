@@ -14,6 +14,9 @@ class Cities:
                 city.add_distance(new_city, self.__compute_distance(city,new_city))
                 new_city.add_distance(city, city.get_distance(new_city))
 
+    def get_distance(self, city1, city2):
+        return city1.get_distance(city2)
+
     def get_cities(self):
         return self.__cities
 

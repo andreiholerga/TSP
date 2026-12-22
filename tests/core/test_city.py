@@ -16,6 +16,20 @@ class TestCityClass:
         assert city!=city2
         assert city==city3
 
+    def test_lt(self):
+        city = City(1,1.0,1.0)
+        city2 = City(2,1.0,1.0)
+        assert city<city2
+    
+    def test_gt(self):
+        city = City(1,1.0,1.0)
+        city2 = City(2,1.0,1.0)
+        assert city2>city
+
+    def test_str(self):
+        city = City(1,1.0,1.0)
+        assert str(city)=="id: 1 | X: 1.0 | Y: 1.0"
+    
     def test_get_id(self):
         city = City(1, 1.5, 2.5)
         assert city.get_id() == 1
