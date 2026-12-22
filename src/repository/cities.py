@@ -20,5 +20,19 @@ class Cities:
     def __compute_distance(self, first_city: City, second_city: City):
         return sqrt((first_city.get_x()-second_city.get_x())**2 + (first_city.get_y()-second_city.get_y())**2)
 
+    
 
+class CitiesFile(Cities):
+
+    def __init__(self, filepath):
+        Cities.__init__(self)
+        self.__filepath = filepath
+        self.__read_data_from_file()
+
+    def __read_data_from_file(self):
+        with open(self.__filepath, "r") as file:
+            for line in file:
+                city_list = line.split()
+                city = City(int(city_list[0]), float(city_list[1]), float(city_list[2]))
+                self.add_city(city)
     
